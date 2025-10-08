@@ -1,9 +1,10 @@
 const { env } = require("./config");
 
+const isTestEnv = process.env.NODE_ENV === "test";
 const cookieOptions = {
-  secure: true,
+  secure: isTestEnv ? false : true,
   sameSite: "lax",
-  domain: env.COOKIE_DOMAIN,
+  domain: isTestEnv ? undefined : env.COOKIE_DOMAIN,
 };
 
 const setAccessTokenCookie = (res, accessToken) => {

@@ -400,6 +400,12 @@ npm run test:watch
 npm run test:coverage
 ```
 
+### Integration test setup notes
+- Tests use the same database connection string from `DATABASE_URL`. For isolation, point it to a dedicated test database (e.g., `school_mgmt_test`).
+- Before tests, the suite re-applies `seed_db/tables.sql` and `seed_db/seed-db.sql` to ensure a consistent state.
+- Auth-required endpoints are exercised by logging in with the seeded admin account `admin@school-admin.com` / `3OU4zn3q6Zh9`.
+- CSRF protection is satisfied by using the `csrfToken` cookie value as the `x-csrf-token` header.
+
 ### Test Structure
 ```javascript
 // Example test
